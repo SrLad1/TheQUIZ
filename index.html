@@ -546,16 +546,6 @@ $("enterAdmin").onclick=async()=>{
     return;
   }
 
-  if(firebaseReady){
-    try {
-      await signInWithEmailAndPassword(auth, ADMIN_EMAIL, entered);
-    } catch(err) {
-      console.error(err);
-      alert("Firebase admin login failed. Create the Firebase Authentication user "+ADMIN_EMAIL+" with the required password.");
-      return;
-    }
-  }
-
   $("adminLogin").style.display="none";
   await showResults();
   $("adminPanel").style.display="block";
